@@ -39,8 +39,8 @@ install_app() {
   rm -rf "$APP"
   mkdir -p "$(dirname "$APP")"
   cp -R assets/macos/WezTerm.app "$APP"
-  mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks"
-  mv "$APP"/*.dylib "$APP/Contents/Frameworks/"
+  mkdir -p "$APP/Contents/MacOS"
+  rm -f "$APP"/*.dylib
   cp "$BIN/wezterm" "$BIN/wezterm-gui" "$APP/Contents/MacOS/"
   for key in CFBundleName CFBundleDisplayName; do
     /usr/libexec/PlistBuddy -c "Set :$key pult-term" "$APP/Contents/Info.plist"
